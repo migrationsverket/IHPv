@@ -45,8 +45,30 @@ alt="IHP-v logo" alt="Logo" width="180" height="80">
 ![Static Badge](https://img.shields.io/static/v1?label=Postgresql&message=42.7.6&color=informational?style=for-the-badge&logo=postgresql)
 
 
-## Kom igång
-Projektet är byggt i två delar med en backend i Java Spring Boot och en frontend i React och Typescript. Databasen är Postgresql. Byggs med Docker Compose. Backend återfinns i /backend, frontend i /frontend och databasfilerna körs i ordningen som dom ligger i /databas, ordningen är viktig. Databasen kommer förkonfigurerad med exempeldata, en av varje undertyp för att visa hur grundstrukturen ser ut, allt sparat i en klassificieringsstruktur sparad som utkast.
+## Kom igång (Demomiljö)
+
+Projektet består av Java Spring Boot, React/Typescript och Postgresql. 
+
+> [!IMPORTANT]
+> Denna `docker-compose.yml` är **endast för lokal demomiljö/utvärdering**. Den är inte säkrad för produktion (saknar TLS, använder standardlösenord).
+
+Databasen är förkonfigurerad med exempeldata.
+
+### Förutsättningar
+* Docker / Docker Compose
+
+### Starta lokal demo
+1. `git clone https://github.com`
+2. `docker compose up`
+3. Web: http://localhost:8081/ | DB: http://localhost:8082/
+
+## Produktionssättning & Bidrag
+
+Vi välkomnar Pull Requests för att göra verktyget produktionsmoget!
+
+För skarp produktion, anpassa Docker-miljön med reverse proxy och flytta konfigurationer till en `.env`-fil.
+
+*Notera: Större interna uppdateringar pågår. Vänligen öppna en Issue vid förslag på större strukturella ändringar.*
 
 ### Förutsättningar
 
