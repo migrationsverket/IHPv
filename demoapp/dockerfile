@@ -1,0 +1,13 @@
+FROM eclipse-temurin:17-jre-alpine
+WORKDIR /app
+
+# Kopiera den byggda jar-filen
+COPY target/*.jar app.jar
+
+# Skapa en mapp där ditt interna repo kan lägga sin överlagrande jar-fil
+RUN mkdir -p /app/ext-libs
+
+EXPOSE 8080
+
+# Starta med PropertiesLauncher så Spring Boot läser in allt under LOADER_PATH
+ENTRYPOINT ["java", "-Dloader.path=/app/ext-libs", "org.springframework.boot.loader.launch.PropertiesLauncher"]

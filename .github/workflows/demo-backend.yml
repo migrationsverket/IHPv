@@ -1,4 +1,4 @@
-name: Build Demo Backend
+name: Build and Push Demo Backend Image
 
 on:
   push:
@@ -6,14 +6,14 @@ on:
     paths:
       - 'demoapp/**'
       - '.github/workflows/demo-backend.yml'
-  pull_request:
-    branches: [ "main" ]
-    paths:
-      - 'demoapp/**'
-  workflow_dispatch: # Gör att du kan trigga bygget manuellt i GitHub-gränssnittet
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write # Krävs för att få pusha till ghcr.io
 
 jobs:
-  build:
+  build-and-push:
     runs-on: ubuntu-latest
 
     steps:
@@ -32,8 +32,19 @@ jobs:
         working-directory: ./demoapp
         run: mvn -B clean package -DskipTests
 
-      - name: Upload Demo JAR artifact
-        uses: actions/upload-artifact@v4
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
         with:
-          name: demo-opensource-jar
-          path: demoapp/target/*.jar
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./demoapp
+          file: ./demoapp/Dockerfile
+          push: true
+          tags: |
+            ghcr.io/migrationsverket/ihpv-demo-backend:latest
+            ghcr.io/migrationsverket/ihpv-demo-backend:${{ github.sha }}
